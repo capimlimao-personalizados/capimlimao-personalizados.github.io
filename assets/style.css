@@ -189,6 +189,12 @@ details summary { cursor: pointer; }
   margin-top: 18px;
 }
 
+.aviso.passos h2 { color: var(--creme); font-size: 1.7rem; margin-bottom: 8px; }
+.aviso.passos h3 { font-size: 0.95rem; margin: 16px 0 6px; }
+.aviso.passos ol { margin: 6px 0 10px; padding-left: 22px; }
+.aviso.passos li { margin-bottom: 6px; }
+.aviso.passos p { margin: 8px 0; }
+
 /* ---------- Ícones (no lugar dos emojis, na cor do texto) ---------- */
 .ico { width: 1.15em; height: 1.15em; vertical-align: -0.2em; flex: none; }
 .faixa .ico { width: 1.1em; height: 1.1em; vertical-align: -0.22em; margin-right: 2px; }
