@@ -25,6 +25,42 @@
   <symbol id="i-whatsapp" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.3A8.5 8.5 0 1 1 20.5 11.5z"/><path d="M9 8.5c0 3.2 2.4 6 5.5 6.5l1-1.5-1.8-1-1 .8c-1-.5-1.8-1.3-2.2-2.3l.8-1-1-1.8L9 8.5z" stroke-width="1.4"/></g></symbol>
   <symbol id="i-email" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g></symbol>
 </svg>
+<header class="topo">
+  <div class="topo-inner">
+    <a class="topo-marca" href="../" aria-label="Tag Pet, página inicial">
+      <img src="../assets/logo-gato-mini.png" alt="" width="34" height="37">
+      <span><strong>CAPIM LIMÃO</strong><small>Tag Pet</small></span>
+    </a>
+    <button class="topo-menu" type="button" aria-expanded="false" aria-controls="topo-links">Menu</button>
+    <nav id="topo-links" class="topo-links" aria-label="Páginas do site">
+      <a class="nav-link" href="../">Início</a>
+      <a class="nav-link" href="../#como-funciona">Como funciona</a>
+      <a class="nav-link" id="nav-exemplo" href="../pet/#zJY1BCsIwEEWvMvyVQqx0p9mKuA3oBYZmCpFMp6QRBPEAHsVz9GJafYvP-6v3wACPA49J4RDhceJq1Be-WmZHo5UqpPM7JoNDhcfxLjrm5fUtPFbtbk37hc0ycOjgEYpMKcpQhUK5_WR7DnCwb25-kUosNpmjnrNQZ0odZ-WGLqZMRf5FqhaNYuIGzw8">Ver um exemplo</a>
+      <a class="nav-link nav-cta" aria-current="page" href="../editar/">Configurar minha tag</a>
+    </nav>
+  </div>
+</header>
+<script>
+(function () {
+  var b = document.querySelector(".topo-menu"), n = document.getElementById("topo-links");
+  b.addEventListener("click", function () {
+    var aberto = n.classList.toggle("aberto");
+    b.setAttribute("aria-expanded", aberto ? "true" : "false");
+    b.textContent = aberto ? "Fechar" : "Menu";
+  });
+  n.addEventListener("click", function (e) {
+    if (e.target.closest("a")) { n.classList.remove("aberto"); b.setAttribute("aria-expanded","false"); b.textContent = "Menu"; }
+  });
+  // Na página do pet, marca "Ver um exemplo" só quando é o exemplo
+  var ex = document.getElementById("nav-exemplo");
+  function marcar() {
+    if (location.pathname.indexOf("/pet/") === -1) return;
+    if (location.hash === "#zJY1BCsIwEEWvMvyVQqx0p9mKuA3oBYZmCpFMp6QRBPEAHsVz9GJafYvP-6v3wACPA49J4RDhceJq1Be-WmZHo5UqpPM7JoNDhcfxLjrm5fUtPFbtbk37hc0ycOjgEYpMKcpQhUK5_WR7DnCwb25-kUosNpmjnrNQZ0odZ-WGLqZMRf5FqhaNYuIGzw8") ex.setAttribute("aria-current", "page");
+    else ex.removeAttribute("aria-current");
+  }
+  marcar(); window.addEventListener("hashchange", marcar);
+})();
+</script>
 <main>
   <div class="cabecalho">
     <span class="faixa"><svg class="ico"><use href="#i-pata"/></svg> Tag Pet</span><br>
