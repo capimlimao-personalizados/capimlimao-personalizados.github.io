@@ -1,0 +1,283 @@
+/* Identidade visual Capim Limão: preto sobre creme, cara de cartaz impresso.
+   A cor fica por conta dos produtos; o site usa só creme, tinta e cinzas. */
+:root {
+  --creme: #fbfbf4;
+  --tinta: #111111;
+  --branco: #ffffff;
+  --cinza-texto: #5a5a5a;
+  --cinza-linha: #c9c9c0;
+
+  --contorno: 3px;
+  --borda-sticker: 8px;
+  --raio-etiqueta: 12px;
+  --raio-sticker: 18px;
+
+  --serif: "Cinzel", "Trajan Pro", Georgia, serif;
+  --display: "Bebas Neue", "Anton", Impact, sans-serif;
+  --sans: "Poppins", "Montserrat", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  color: var(--tinta);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  background-color: var(--creme);
+  /* granulado leve de papel */
+  background-image: radial-gradient(rgba(17,17,17,0.035) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+main {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 28px 18px 40px;
+}
+
+/* ---------- Títulos ---------- */
+h1 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 2.6rem;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.6rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  margin: 0 0 10px;
+}
+
+/* Sticker de título: cartão creme, borda branca, contorno tinta, levemente girado */
+.sticker-titulo {
+  display: inline-block;
+  background: var(--creme);
+  border: var(--contorno) solid var(--tinta);
+  border-radius: var(--raio-sticker);
+  box-shadow: 0 0 0 var(--borda-sticker) var(--branco), 0 10px 18px rgba(0,0,0,0.12);
+  padding: 10px 18px 6px;
+  margin: 14px 0 10px var(--borda-sticker);
+  transform: rotate(-2.5deg);
+}
+.sticker-titulo h1 { font-size: 3rem; }
+
+/* Etiqueta preta (como GRANDE, METAL nos cartazes) */
+.faixa {
+  display: inline-block;
+  background: var(--tinta);
+  color: var(--creme);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: var(--raio-etiqueta);
+  margin-bottom: 8px;
+}
+
+.cabecalho { position: relative; }
+.brilho {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  fill: var(--tinta);
+}
+
+/* ---------- Cartões ---------- */
+.cartao {
+  background: var(--branco);
+  border: var(--contorno) solid var(--tinta);
+  border-radius: var(--raio-sticker);
+  padding: 18px;
+  margin-top: 18px;
+}
+
+.nome-pet {
+  font-family: var(--display);
+  font-size: 3.6rem;
+  line-height: 0.95;
+  margin: 4px 0 4px;
+  word-break: break-word;
+}
+
+.suave { color: var(--cinza-texto); }
+.pequeno { font-size: 0.85rem; }
+
+.linha { margin: 12px 0; padding-top: 10px; border-top: 1px solid var(--cinza-linha); }
+.linha:first-of-type { border-top: 0; padding-top: 0; }
+.linha .rotulo {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cinza-texto);
+}
+.linha .valor { white-space: pre-wrap; word-break: break-word; }
+
+/* ---------- Botões ---------- */
+.botoes { display: grid; gap: 10px; margin-top: 12px; }
+.botoes.dois { grid-template-columns: 1fr 1fr; }
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 10px 14px;
+  border-radius: var(--raio-etiqueta);
+  border: var(--contorno) solid var(--tinta);
+  background: var(--creme);
+  color: var(--tinta);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  text-align: center;
+}
+.btn.principal, .btn.whats { background: var(--tinta); color: var(--creme); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.45; cursor: default; }
+
+/* ---------- Formulário ---------- */
+label { display: block; font-weight: 600; margin: 14px 0 4px; font-size: 0.95rem; }
+label .opcional { font-weight: 400; color: var(--cinza-texto); font-size: 0.8rem; }
+
+input, textarea {
+  width: 100%;
+  font: inherit;
+  padding: 11px 12px;
+  border: 2px solid var(--cinza-linha);
+  border-radius: 10px;
+  background: var(--creme);
+  color: var(--tinta);
+}
+input:focus, textarea:focus { outline: none; border-color: var(--tinta); }
+textarea { min-height: 90px; resize: vertical; }
+textarea.link { min-height: 70px; font-size: 0.8rem; font-family: ui-monospace, Menlo, Consolas, monospace; }
+
+details summary { cursor: pointer; }
+
+.medidor {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 2px solid var(--cinza-linha);
+  background: var(--creme);
+}
+.medidor.alerta { background: var(--tinta); color: var(--creme); border-color: var(--tinta); }
+
+.qr { display: flex; justify-content: center; margin-top: 12px; }
+.qr svg { width: 200px; height: 200px; background: var(--branco); border-radius: 8px; }
+
+/* Aviso: sticker escuro */
+.aviso {
+  background: var(--tinta);
+  color: var(--creme);
+  border-radius: var(--raio-sticker);
+  padding: 14px 16px;
+  font-size: 0.9rem;
+  margin-top: 18px;
+}
+
+/* ---------- Ícones (no lugar dos emojis, na cor do texto) ---------- */
+.ico { width: 1.15em; height: 1.15em; vertical-align: -0.2em; flex: none; }
+.faixa .ico { width: 1.1em; height: 1.1em; vertical-align: -0.22em; margin-right: 2px; }
+
+/* ---------- "Quer uma para o seu pet também?" ---------- */
+.contato { margin-top: 40px; }
+.sticker-contato {
+  background: var(--creme);
+  border: var(--contorno) solid var(--tinta);
+  border-radius: var(--raio-sticker);
+  box-shadow: 0 0 0 var(--borda-sticker) var(--branco), 0 10px 18px rgba(0,0,0,0.10);
+  padding: 18px;
+  margin: 0 var(--borda-sticker);
+  transform: rotate(1deg);
+}
+.sticker-contato p { margin: 0 0 4px; }
+
+/* ---------- Rodapé ---------- */
+.rodape {
+  margin-top: 48px;
+  background: var(--tinta);
+  color: var(--creme);
+  font-size: 0.9rem;
+}
+.rodape a { color: var(--creme); text-decoration: none; }
+.rodape a:hover { text-decoration: underline; }
+.rodape-topo {
+  display: block;
+  text-align: center;
+  padding: 14px;
+  background: #2a2a2a;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.rodape-conteudo { max-width: 880px; margin: 0 auto; padding: 30px 22px 10px; }
+.rodape-colunas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 26px 32px;
+}
+@media (min-width: 700px) {
+  .rodape-colunas { grid-template-columns: 0.8fr 1.7fr 1.1fr; }
+}
+.rodape h3 {
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+.rodape-colunas a, .rodape-colunas p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 9px;
+  color: #d9d9d0;
+  overflow-wrap: anywhere;
+}
+.rodape-colunas p { display: block; line-height: 1.5; }
+.rodape-marca {
+  display: flex;
+  justify-content: center;
+  padding: 22px 16px;
+  border-top: 1px solid #333;
+  margin-top: 16px;
+}
+.rodape-marca img { width: 230px; height: auto; }
+.rodape-base {
+  background: #0a0a0a;
+  text-align: center;
+  padding: 16px 20px 22px;
+  font-size: 0.75rem;
+  color: #a8a8a0;
+}
+.rodape-base p { margin: 4px 0; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  background: var(--tinta);
+  color: var(--creme);
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.toast.show { opacity: 1; }
+
+.oculto { display: none !important; }

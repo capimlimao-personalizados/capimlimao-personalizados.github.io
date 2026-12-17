@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Configurar Tag Pet — Capim Limão</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@500;600&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body id="topo">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pata" viewBox="0 0 24 24"><g fill="currentColor"><ellipse cx="5.5" cy="9.5" rx="2" ry="2.6"/><ellipse cx="9.6" cy="5.4" rx="2" ry="2.6"/><ellipse cx="14.4" cy="5.4" rx="2" ry="2.6"/><ellipse cx="18.5" cy="9.5" rx="2" ry="2.6"/><path d="M12 11c-3 0-6.2 3.6-6.2 6.4 0 2 1.6 2.6 3 2.6 1.3 0 2.1-.7 3.2-.7s1.9.7 3.2.7c1.4 0 3-.6 3-2.6C18.2 14.6 15 11 12 11z"/></g></symbol>
+  <symbol id="i-coracao" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.2-4.5-9.4-9.2A5.4 5.4 0 0 1 12 6.4a5.4 5.4 0 0 1 9.4 5.4C19.2 16.5 12 21 12 21z"/></symbol>
+  <symbol id="i-telefone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-pino" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></g></symbol>
+  <symbol id="i-celular" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></g></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.3A8.5 8.5 0 1 1 20.5 11.5z"/><path d="M9 8.5c0 3.2 2.4 6 5.5 6.5l1-1.5-1.8-1-1 .8c-1-.5-1.8-1.3-2.2-2.3l.8-1-1-1.8L9 8.5z" stroke-width="1.4"/></g></symbol>
+  <symbol id="i-email" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g></symbol>
+</svg>
+<main>
+  <div class="cabecalho">
+    <span class="faixa"><svg class="ico"><use href="#i-pata"/></svg> Tag Pet</span><br>
+    <div class="sticker-titulo"><h1 style="font-size:2.4rem">Configurar a tag</h1></div>
+    <svg class="brilho" style="right:18px;top:6px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 C13 8 16 11 24 12 C16 13 13 16 12 24 C11 16 8 13 0 12 C8 11 11 8 12 0Z"/></svg>
+  </div>
+  <p class="suave">Preencha os dados abaixo. O link é gerado <strong>no seu próprio celular</strong>: nenhuma informação é enviada ou guardada pela Capim Limão.</p>
+
+  <details class="cartao">
+    <summary><strong>Já tem um link? Cole aqui para editar</strong></summary>
+    <label for="colar">Link atual da tag</label>
+    <textarea id="colar" class="link" placeholder="https://.../pet/#z..."></textarea>
+    <div class="botoes"><button class="btn" id="btn-carregar" type="button">Carregar dados</button></div>
+  </details>
+
+  <form class="cartao" id="form" autocomplete="off" onsubmit="return false">
+    <h2>Sobre o pet</h2>
+    <label for="n">Nome do pet</label>
+    <input id="n" maxlength="40" placeholder="Paçoca">
+
+    <label for="d">Descrição <span class="opcional">(opcional)</span></label>
+    <input id="d" maxlength="80" placeholder="Vira-lata caramelo, porte médio">
+
+    <label for="o">Informações importantes <span class="opcional">(opcional)</span></label>
+    <textarea id="o" maxlength="250" placeholder="Ex.: é medroso, não dê comida, toma remédio para o coração"></textarea>
+
+    <h2 style="margin-top:22px">Contato do tutor</h2>
+    <label for="t">Nome do tutor <span class="opcional">(opcional)</span></label>
+    <input id="t" maxlength="40" placeholder="Raquel">
+
+    <label for="f1">Telefone / WhatsApp</label>
+    <input id="f1" type="tel" inputmode="tel" maxlength="20" placeholder="(18) 99999-9999">
+
+    <label for="f2">Segundo telefone <span class="opcional">(opcional)</span></label>
+    <input id="f2" type="tel" inputmode="tel" maxlength="20" placeholder="(18) 98888-8888">
+
+    <label for="c">Bairro / cidade <span class="opcional">(opcional, evite o endereço completo)</span></label>
+    <input id="c" maxlength="50" placeholder="Jardim Bongiovani, Presidente Prudente">
+  </form>
+
+  <section class="cartao" id="resultado">
+    <h2>Link da tag</h2>
+    <textarea id="link" class="link" readonly placeholder="Preencha ao menos o nome e um telefone"></textarea>
+    <div id="medidor" class="medidor oculto"></div>
+
+    <div class="botoes dois">
+      <button class="btn principal" id="btn-copiar" type="button" disabled>Copiar link</button>
+      <a class="btn" id="btn-abrir" target="_blank" rel="noopener" aria-disabled="true">Ver como fica</a>
+    </div>
+    <div class="botoes">
+      <button class="btn oculto" id="btn-compartilhar" type="button">Enviar para outro aparelho</button>
+      <button class="btn oculto" id="btn-nfc" type="button"><svg class="ico"><use href="#i-celular"/></svg> Gravar na tag agora (Android/Chrome)</button>
+    </div>
+
+    <div id="bloco-qr" class="oculto">
+      <p class="suave pequeno" style="margin:14px 0 0;text-align:center">Para testar: aponte a câmera do celular para o QR code</p>
+      <div class="qr" id="qr"></div>
+    </div>
+  </section>
+
+  <div class="aviso">
+    <strong>Depois de gravar na tag:</strong> no app NFC Tools, defina uma <strong>senha</strong> (em “Outros” → “Definir senha”). Assim qualquer pessoa consegue ler, mas só você consegue alterar. <strong>Anote a senha</strong>: sem ela não dá para mudar os dados da tag.<br><br>
+    Não use a opção “Bloquear tag”: ela é permanente.
+  </div>
+
+  <div class="aviso">
+    Quem tiver o link vê as informações. Não publique o link em redes sociais e coloque só o necessário para alguém devolver seu pet.
+  </div>
+
+  <section class="contato">
+    <div class="sticker-contato">
+      <h2>Quer uma para o seu pet também?</h2>
+      <p>A Tag Pet é feita à mão pela Capim Limão, com a arte que você escolher. Fale com a gente:</p>
+      <div class="botoes dois">
+        <a class="btn" href="https://instagram.com/capimlimao.personalizados" target="_blank" rel="noopener"><svg class="ico"><use href="#i-instagram"/></svg> Instagram</a>
+        <a class="btn principal" href="https://wa.me/5519988110206?text=Oi!%20Vi%20a%20Tag%20Pet%20da%20Capim%20Lim%C3%A3o%20e%20quero%20uma%20para%20o%20meu%20pet%20%F0%9F%90%BE" target="_blank" rel="noopener"><svg class="ico"><use href="#i-whatsapp"/></svg> WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <a class="rodape-topo" href="#topo">Voltar ao início</a>
+  <div class="rodape-conteudo">
+    <div class="rodape-colunas">
+      <div>
+        <h3>Tag Pet</h3>
+        <a href="../editar/">Configurar minha tag</a>
+        <a href="../#como-funciona">Como funciona</a>
+      </div>
+      <div>
+        <h3>Fale com a gente</h3>
+        <a href="https://instagram.com/capimlimao.personalizados" target="_blank" rel="noopener"><svg class="ico"><use href="#i-instagram"/></svg> @capimlimao.personalizados</a>
+        <a href="https://wa.me/5519988110206?text=Oi!%20Vi%20a%20Tag%20Pet%20da%20Capim%20Lim%C3%A3o%20e%20quero%20uma%20para%20o%20meu%20pet%20%F0%9F%90%BE" target="_blank" rel="noopener"><svg class="ico"><use href="#i-whatsapp"/></svg> (19) 98811-0206</a>
+        <a href="mailto:personalizados.capimlimao@gmail.com"><svg class="ico"><use href="#i-email"/></svg> personalizados.capimlimao@gmail.com</a>
+      </div>
+      <div>
+        <h3>Capim Limão</h3>
+        <p>Bottons, chaveiros e tags personalizados, feitos à mão um a um em Presidente Prudente/SP.</p>
+      </div>
+    </div>
+  </div>
+  <div class="rodape-marca">
+    <img src="../assets/logo-horizontal-escura.png" alt="Capim Limão Personalizados" width="280" height="55">
+  </div>
+  <div class="rodape-base">
+    <p>© <span class="ano">2026</span> Capim Limão Personalizados</p>
+    <p>Privacidade: os dados do pet ficam só no link e na tag. Este site não recebe nem guarda nenhuma informação.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="../assets/qrcode.js"></script>
+<script src="../assets/common.js"></script>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const campos = Object.keys(CL.FIELDS);
+  let linkAtual = "";
+
+  function toast(msg) {
+    const t = $("toast"); t.textContent = msg; t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 2200);
+  }
+
+  function lerForm() {
+    const d = {}; campos.forEach((k) => d[k] = $(k).value); return d;
+  }
+  function preencher(d) {
+    campos.forEach((k) => $(k).value = (d && d[k]) || "");
+  }
+
+  async function atualizar() {
+    const d = lerForm();
+    const ok = d.n.trim() && (d.f1.trim() || d.f2.trim());
+    const med = $("medidor");
+    if (!ok) {
+      linkAtual = "";
+      $("link").value = "";
+      med.classList.add("oculto");
+      $("btn-copiar").disabled = true;
+      $("btn-abrir").removeAttribute("href");
+      ["btn-compartilhar","btn-nfc","bloco-qr"].forEach((id) => $(id).classList.add("oculto"));
+      return;
+    }
+    const codigo = await CL.encode(d);
+    linkAtual = CL.siteUrl("pet") + "#" + codigo;
+    $("link").value = linkAtual;
+
+    // Medidor de tamanho
+    const tam = linkAtual.length;
+    const tag = CL.tagFor(tam);
+    med.classList.remove("oculto");
+    med.classList.toggle("alerta", !tag || tag === "NTAG216");
+    if (!tag) {
+      med.textContent = "Tamanho: " + tam + " caracteres. Grande demais para as tags. Encurte as informações importantes.";
+    } else if (tag === "NTAG216") {
+      med.textContent = "Tamanho: " + tam + " caracteres. Cabe só na NTAG216. Para caber na NTAG215, encurte o texto.";
+    } else {
+      med.textContent = "Tamanho: " + tam + " caracteres. ✓ Cabe na NTAG215.";
+    }
+
+    $("btn-copiar").disabled = false;
+    $("btn-abrir").href = linkAtual;
+    if (navigator.share) $("btn-compartilhar").classList.remove("oculto");
+    if ("NDEFReader" in window) $("btn-nfc").classList.remove("oculto");
+
+    // QR code para testar
+    if (typeof qrcode === "function") {
+      try {
+        const qr = qrcode(0, "L");
+        qr.addData(linkAtual);
+        qr.make();
+        $("qr").innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+        $("bloco-qr").classList.remove("oculto");
+      } catch (e) { $("bloco-qr").classList.add("oculto"); }
+    }
+
+    // Mantém os dados no endereço desta página (para não perder ao recarregar)
+    history.replaceState(null, "", "#" + codigo);
+  }
+
+  let timer;
+  $("form").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(atualizar, 250); });
+
+  $("btn-copiar").onclick = async () => {
+    try { await navigator.clipboard.writeText(linkAtual); toast("Link copiado!"); }
+    catch (e) { $("link").select(); document.execCommand("copy"); toast("Link copiado!"); }
+  };
+
+  $("btn-compartilhar").onclick = () => {
+    navigator.share({ title: "Tag Pet", url: linkAtual }).catch(() => {});
+  };
+
+  $("btn-nfc").onclick = async () => {
+    try {
+      const w = new NDEFReader();
+      toast("Aproxime a tag do celular…");
+      await w.write({ records: [{ recordType: "url", data: linkAtual }] });
+      toast("Gravado! Agora defina a senha no NFC Tools.");
+    } catch (e) {
+      toast(e.name === "NotAllowedError" ? "Permissão negada ou tag com senha." : "Não deu para gravar. Tente pelo NFC Tools.");
+    }
+  };
+
+  async function carregar(codigo) {
+    try {
+      const d = await CL.decode(codigo);
+      if (!d) return false;
+      preencher(d); await atualizar(); return true;
+    } catch (e) { return false; }
+  }
+
+  $("btn-carregar").onclick = async () => {
+    const ok = await carregar(CL.hashFromLink($("colar").value));
+    toast(ok ? "Dados carregados" : "Não reconheci esse link");
+    if (ok) $("form").scrollIntoView({ behavior: "smooth" });
+  };
+
+  // Se a página abriu com dados no link (ex.: "É o tutor? Atualizar dados"), já preenche
+  if (location.hash.length > 1) carregar(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>
