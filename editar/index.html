@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Configurar Tag Pet — Capim Limão</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <span class="faixa">🐾 Tag Pet</span>
+  <h1>Configurar a tag do seu pet</h1>
+  <p class="suave">Preencha os dados abaixo. O link é gerado <strong>no seu próprio celular</strong>: nenhuma informação é enviada ou guardada pela Capim Limão.</p>
+
+  <details class="cartao">
+    <summary><strong>Já tem um link? Cole aqui para editar</strong></summary>
+    <label for="colar">Link atual da tag</label>
+    <textarea id="colar" class="link" placeholder="https://.../pet/#z..."></textarea>
+    <div class="botoes"><button class="btn" id="btn-carregar" type="button">Carregar dados</button></div>
+  </details>
+
+  <form class="cartao" id="form" autocomplete="off" onsubmit="return false">
+    <h2>Sobre o pet</h2>
+    <label for="n">Nome do pet</label>
+    <input id="n" maxlength="40" placeholder="Paçoca">
+
+    <label for="d">Descrição <span class="opcional">(opcional)</span></label>
+    <input id="d" maxlength="80" placeholder="Vira-lata caramelo, porte médio">
+
+    <label for="o">Informações importantes <span class="opcional">(opcional)</span></label>
+    <textarea id="o" maxlength="250" placeholder="Ex.: é medroso, não dê comida, toma remédio para o coração"></textarea>
+
+    <h2 style="margin-top:22px">Contato do tutor</h2>
+    <label for="t">Nome do tutor <span class="opcional">(opcional)</span></label>
+    <input id="t" maxlength="40" placeholder="Raquel">
+
+    <label for="f1">Telefone / WhatsApp</label>
+    <input id="f1" type="tel" inputmode="tel" maxlength="20" placeholder="(18) 99999-9999">
+
+    <label for="f2">Segundo telefone <span class="opcional">(opcional)</span></label>
+    <input id="f2" type="tel" inputmode="tel" maxlength="20" placeholder="(18) 98888-8888">
+
+    <label for="c">Bairro / cidade <span class="opcional">(opcional, evite o endereço completo)</span></label>
+    <input id="c" maxlength="50" placeholder="Jardim Bongiovani, Presidente Prudente">
+  </form>
+
+  <section class="cartao" id="resultado">
+    <h2>Link da tag</h2>
+    <textarea id="link" class="link" readonly placeholder="Preencha ao menos o nome e um telefone"></textarea>
+    <div id="medidor" class="medidor oculto"></div>
+
+    <div class="botoes dois">
+      <button class="btn principal" id="btn-copiar" type="button" disabled>Copiar link</button>
+      <a class="btn" id="btn-abrir" target="_blank" rel="noopener" aria-disabled="true">Ver como fica</a>
+    </div>
+    <div class="botoes">
+      <button class="btn oculto" id="btn-compartilhar" type="button">Enviar para outro aparelho</button>
+      <button class="btn oculto" id="btn-nfc" type="button">📲 Gravar na tag agora (Android/Chrome)</button>
+    </div>
+
+    <div id="bloco-qr" class="oculto">
+      <p class="suave pequeno" style="margin:14px 0 0;text-align:center">Para testar: aponte a câmera do celular para o QR code</p>
+      <div class="qr" id="qr"></div>
+    </div>
+  </section>
+
+  <div class="aviso">
+    <strong>Depois de gravar na tag:</strong> no app NFC Tools, defina uma <strong>senha</strong> (em “Outros” → “Definir senha”). Assim qualquer pessoa consegue ler, mas só você consegue alterar. <strong>Anote a senha</strong>: sem ela não dá para mudar os dados da tag.<br><br>
+    Não use a opção “Bloquear tag”: ela é permanente.
+  </div>
+
+  <div class="aviso">
+    Quem tiver o link vê as informações. Não publique o link em redes sociais e coloque só o necessário para alguém devolver seu pet.
+  </div>
+
+  <footer>
+    <div class="marca">Capim Limão Personalizados</div>
+    <a href="https://instagram.com/capimlimao.personalizados" target="_blank" rel="noopener">@capimlimao.personalizados</a>
+  </footer>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="../assets/qrcode.js"></script>
+<script src="../assets/common.js"></script>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const campos = Object.keys(CL.FIELDS);
+  let linkAtual = "";
+
+  function toast(msg) {
+    const t = $("toast"); t.textContent = msg; t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 2200);
+  }
+
+  function lerForm() {
+    const d = {}; campos.forEach((k) => d[k] = $(k).value); return d;
+  }
+  function preencher(d) {
+    campos.forEach((k) => $(k).value = (d && d[k]) || "");
+  }
+
+  async function atualizar() {
+    const d = lerForm();
+    const ok = d.n.trim() && (d.f1.trim() || d.f2.trim());
+    const med = $("medidor");
+    if (!ok) {
+      linkAtual = "";
+      $("link").value = "";
+      med.classList.add("oculto");
+      $("btn-copiar").disabled = true;
+      $("btn-abrir").removeAttribute("href");
+      ["btn-compartilhar","btn-nfc","bloco-qr"].forEach((id) => $(id).classList.add("oculto"));
+      return;
+    }
+    const codigo = await CL.encode(d);
+    linkAtual = CL.siteUrl("pet") + "#" + codigo;
+    $("link").value = linkAtual;
+
+    // Medidor de tamanho
+    const tam = linkAtual.length;
+    const tag = CL.tagFor(tam);
+    med.classList.remove("oculto");
+    med.classList.toggle("alerta", !tag || tag === "NTAG216");
+    if (!tag) {
+      med.textContent = "Tamanho: " + tam + " caracteres. Grande demais para as tags. Encurte as informações importantes.";
+    } else if (tag === "NTAG216") {
+      med.textContent = "Tamanho: " + tam + " caracteres. Cabe só na NTAG216. Para caber na NTAG215, encurte o texto.";
+    } else {
+      med.textContent = "Tamanho: " + tam + " caracteres. ✓ Cabe na NTAG215.";
+    }
+
+    $("btn-copiar").disabled = false;
+    $("btn-abrir").href = linkAtual;
+    if (navigator.share) $("btn-compartilhar").classList.remove("oculto");
+    if ("NDEFReader" in window) $("btn-nfc").classList.remove("oculto");
+
+    // QR code para testar
+    if (typeof qrcode === "function") {
+      try {
+        const qr = qrcode(0, "L");
+        qr.addData(linkAtual);
+        qr.make();
+        $("qr").innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+        $("bloco-qr").classList.remove("oculto");
+      } catch (e) { $("bloco-qr").classList.add("oculto"); }
+    }
+
+    // Mantém os dados no endereço desta página (para não perder ao recarregar)
+    history.replaceState(null, "", "#" + codigo);
+  }
+
+  let timer;
+  $("form").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(atualizar, 250); });
+
+  $("btn-copiar").onclick = async () => {
+    try { await navigator.clipboard.writeText(linkAtual); toast("Link copiado!"); }
+    catch (e) { $("link").select(); document.execCommand("copy"); toast("Link copiado!"); }
+  };
+
+  $("btn-compartilhar").onclick = () => {
+    navigator.share({ title: "Tag Pet", url: linkAtual }).catch(() => {});
+  };
+
+  $("btn-nfc").onclick = async () => {
+    try {
+      const w = new NDEFReader();
+      toast("Aproxime a tag do celular…");
+      await w.write({ records: [{ recordType: "url", data: linkAtual }] });
+      toast("Gravado! Agora defina a senha no NFC Tools.");
+    } catch (e) {
+      toast(e.name === "NotAllowedError" ? "Permissão negada ou tag com senha." : "Não deu para gravar. Tente pelo NFC Tools.");
+    }
+  };
+
+  async function carregar(codigo) {
+    try {
+      const d = await CL.decode(codigo);
+      if (!d) return false;
+      preencher(d); await atualizar(); return true;
+    } catch (e) { return false; }
+  }
+
+  $("btn-carregar").onclick = async () => {
+    const ok = await carregar(CL.hashFromLink($("colar").value));
+    toast(ok ? "Dados carregados" : "Não reconheci esse link");
+    if (ok) $("form").scrollIntoView({ behavior: "smooth" });
+  };
+
+  // Se a página abriu com dados no link (ex.: "É o tutor? Atualizar dados"), já preenche
+  if (location.hash.length > 1) carregar(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>
